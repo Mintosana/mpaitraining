@@ -1,0 +1,54 @@
+<html>
+<head>
+</head>
+<body>
+<h1>Pagina client</h1>
+
+<a href="/home">Inapoi la home</a>
+
+<h2>Comenzi</h2>
+
+<form method="get" action="/client">
+    <label>Status:</label>
+
+    <select name="status">
+        <option value="">Toate</option>
+        <option value="plasata" th:selected="${status == 'plasata'}">plasata</option>
+        <option value="procesata" th:selected="${status == 'procesata'}">procesata</option>
+        <option value="expediata" th:selected="${status == 'expediata'}">expediata</option>
+        <option value="livrata" th:selected="${status == 'livrata'}">livrata</option>
+        <option value="anulata" th:selected="${status == 'anulata'}">anulata</option>
+    </select>
+
+    <button type="submit">Filtreaza</button>
+    <a href="/client">Reset</a>
+</form>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Produs</th>
+        <th>Cantitate</th>
+        <th>Data</th>
+        <th>Status</th>
+        <th>Client</th>
+        <th>Anulare</th>
+    </tr>
+    <tr th:each="comanda : ${comenzi}">
+        <td th:text="${comanda.id}"></td>
+        <td th:text="${comanda.produs}"></td>
+        <td th:text="${comanda.cantitate}"></td>
+        <td th:text="${comanda.data}"></td>
+        <td th:text="${comanda.status}"></td>
+        <td th:text="${comanda.numeClient}"></td>
+        <td>
+            <form method="post"
+                  th:if="${comanda.status == 'plasata'}"
+                  th:action="@{/client/comenzi/{id}/anuleaza(id=${comanda.id})}">
+                <button type="submit">Anuleaza</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

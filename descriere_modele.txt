@@ -1,0 +1,3 @@
+exam1: aplicație pentru programarea consultațiilor la medici, cu gestionare medici, pacienți și programări.
+exam2: aplicație pentru gestionarea comenzilor și clienților, cu interfețe admin și client.
+exam3: aplicație pentru închirieri, cu gestionare utilizatori, oferte de închiriere și rezervări.

@@ -1,0 +1,86 @@
+<html>
+<head>
+</head>
+<body>
+<h1>Pagina pacient</h1>
+
+<a href="/home">Inapoi la home</a>
+
+<h2>Programare noua</h2>
+
+<form method="post" action="/pacient/programari">
+    <label>Pacient:</label>
+    <select name="pacientId">
+        <option th:each="pacient : ${pacienti}"
+                th:value="${pacient.id}"
+                th:text="${pacient.nume}">
+        </option>
+    </select>
+
+    <label>Medic:</label>
+    <select name="medicId">
+        <option th:each="medic : ${medici}"
+                th:value="${medic.id}"
+                th:text="${medic.nume}">
+        </option>
+    </select>
+
+    <label>Data:</label>
+    <input type="date" name="data">
+
+    <label>Ora:</label>
+    <input type="time" name="ora">
+
+    <label>Motiv:</label>
+    <input type="text" name="motiv">
+
+    <button type="submit">Adauga programare</button>
+</form>
+
+<h2>Programari</h2>
+
+<form method="get" action="/pacient">
+    <label>Stare:</label>
+    <select name="stare">
+        <option value="">Toate</option>
+        <option value="solicitata" th:selected="${stare == 'solicitata'}">solicitata</option>
+        <option value="confirmata" th:selected="${stare == 'confirmata'}">confirmata</option>
+        <option value="efectuata" th:selected="${stare == 'efectuata'}">efectuata</option>
+        <option value="anulata" th:selected="${stare == 'anulata'}">anulata</option>
+    </select>
+    <button type="submit">Filtreaza</button>
+    <a href="/pacient">Reset</a>
+</form>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Pacient</th>
+        <th>Medic</th>
+        <th>Specializare</th>
+        <th>Data</th>
+        <th>Ora</th>
+        <th>Motiv</th>
+        <th>Stare</th>
+        <th>Anulare</th>
+    </tr>
+    <tr th:each="programare : ${programari}">
+        <td th:text="${programare.id}"></td>
+        <td th:text="${programare.pacient}"></td>
+        <td th:text="${programare.medic}"></td>
+        <td th:text="${programare.specializare}"></td>
+        <td th:text="${programare.data}"></td>
+        <td th:text="${programare.ora}"></td>
+        <td th:text="${programare.motiv}"></td>
+        <td th:text="${programare.stare}"></td>
+        <td>
+            <form method="post"
+                  th:if="${programare.stare == 'solicitata' || programare.stare == 'confirmata'}"
+                  th:action="@{/pacient/programari/{id}/anuleaza(id=${programare.id})}">
+                <button type="submit">Anuleaza</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

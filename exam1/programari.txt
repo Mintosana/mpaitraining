@@ -1,0 +1,5 @@
+Ion Popescu,ion@gmail.com,Andrei Ionescu,Cardiologie,2026-06-20,10:00,Control inima,solicitata
+Maria Stan,maria@gmail.com,Elena Marin,Dermatologie,2026-06-21,11:30,Consultatie piele,confirmata
+Alex Radu,alex@gmail.com,Mihai Dobre,Ortopedie,2026-06-22,09:00,Durere genunchi,efectuata
+Ioana Pavel,ioana@gmail.com,Ana Dumitru,Oftalmologie,2026-06-23,14:00,Control vedere,anulata
+Vlad Georgescu,vlad@gmail.com,Radu Matei,Stomatologie,2026-06-24,16:30,Durere masea,solicitata

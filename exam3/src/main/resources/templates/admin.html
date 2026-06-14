@@ -1,0 +1,94 @@
+<html>
+<head>
+</head>
+<body>
+<h1>Pagina admin</h1>
+
+<a href="/home">Inapoi la home</a>
+
+<h2>Filtrare inchirieri</h2>
+
+<form method="get" action="/admin">
+    <label>Stare:</label>
+    <select name="stare">
+        <option value="">Toate</option>
+        <option value="ceruta" th:selected="${stare == 'ceruta'}">ceruta</option>
+        <option value="aprobata" th:selected="${stare == 'aprobata'}">aprobata</option>
+        <option value="preluata" th:selected="${stare == 'preluata'}">preluata</option>
+        <option value="returnata" th:selected="${stare == 'returnata'}">returnata</option>
+        <option value="respinsa" th:selected="${stare == 'respinsa'}">respinsa</option>
+    </select>
+
+    <label>Utilizator:</label>
+    <input type="text" name="utilizator" th:value="${utilizator}">
+
+    <label>Echipament:</label>
+    <input type="text" name="echipament" th:value="${echipament}">
+
+    <label>Data start:</label>
+    <input type="date" name="dataStart" th:value="${dataStart}">
+
+    <label>Data final:</label>
+    <input type="date" name="dataFinal" th:value="${dataFinal}">
+
+    <button type="submit">Filtreaza</button>
+    <a href="/admin">Reset</a>
+</form>
+
+<h2>Inchirieri</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Utilizator</th>
+        <th>Echipament</th>
+        <th>Descriere</th>
+        <th>Disponibil</th>
+        <th>Data start</th>
+        <th>Data final</th>
+        <th>Scop</th>
+        <th>Stare</th>
+        <th>Actiuni</th>
+    </tr>
+    <tr th:each="inchiriere : ${inchirieri}">
+        <td th:text="${inchiriere.id}"></td>
+        <td th:text="${inchiriere.utilizator}"></td>
+        <td th:text="${inchiriere.echipament}"></td>
+        <td th:text="${inchiriere.descriereEchipament}"></td>
+        <td th:text="${inchiriere.disponibil}"></td>
+        <td th:text="${inchiriere.dataStart}"></td>
+        <td th:text="${inchiriere.dataFinal}"></td>
+        <td th:text="${inchiriere.scop}"></td>
+        <td th:text="${inchiriere.stare}"></td>
+        <td>
+            <form method="post" th:action="@{/admin/inchirieri/{id}/aproba(id=${inchiriere.id})}">
+                <button type="submit">Aproba</button>
+            </form>
+
+            <form method="post" th:action="@{/admin/inchirieri/{id}/respinge(id=${inchiriere.id})}">
+                <button type="submit">Respinge</button>
+            </form>
+
+            <form method="post" th:action="@{/admin/inchirieri/{id}/preluata(id=${inchiriere.id})}">
+                <button type="submit">Preluata</button>
+            </form>
+
+            <form method="post" th:action="@{/admin/inchirieri/{id}/returnata(id=${inchiriere.id})}">
+                <button type="submit">Returnata</button>
+            </form>
+
+            <form method="post" th:action="@{/admin/inchirieri/{id}/stare(id=${inchiriere.id})}">
+                <select name="stare">
+                    <option value="ceruta" th:selected="${inchiriere.stare == 'ceruta'}">ceruta</option>
+                    <option value="aprobata" th:selected="${inchiriere.stare == 'aprobata'}">aprobata</option>
+                    <option value="preluata" th:selected="${inchiriere.stare == 'preluata'}">preluata</option>
+                    <option value="returnata" th:selected="${inchiriere.stare == 'returnata'}">returnata</option>
+                    <option value="respinsa" th:selected="${inchiriere.stare == 'respinsa'}">respinsa</option>
+                </select>
+                <button type="submit">Actualizeaza</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

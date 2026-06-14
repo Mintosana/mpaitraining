@@ -1,0 +1,5 @@
+Ivan,ivan@gmail.com,Mancare pisica,3,2026-06-01,plasata
+Marcel,marcel@gmail.com,Monitor,1,2026-04-15,anulata
+Ana,ana@gmail.com,Laptop,2,2026-05-10,procesata
+Viorica,viorica@gmail.com,Telefon,1,2026-03-22,expediata
+Lenu,lenu@gmail.com,Casa pisici,1,2026-02-18,livrata

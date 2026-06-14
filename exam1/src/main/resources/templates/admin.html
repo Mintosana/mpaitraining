@@ -1,0 +1,82 @@
+<html>
+<head>
+</head>
+<body>
+<h1>Pagina admin/receptie</h1>
+
+<a href="/home">Inapoi la home</a>
+
+<h2>Filtrare programari</h2>
+
+<form method="get" action="/admin">
+    <label>Stare:</label>
+    <select name="stare">
+        <option value="">Toate</option>
+        <option value="solicitata" th:selected="${stare == 'solicitata'}">solicitata</option>
+        <option value="confirmata" th:selected="${stare == 'confirmata'}">confirmata</option>
+        <option value="efectuata" th:selected="${stare == 'efectuata'}">efectuata</option>
+        <option value="anulata" th:selected="${stare == 'anulata'}">anulata</option>
+    </select>
+
+    <label>Pacient:</label>
+    <input type="text" name="pacient" th:value="${pacient}">
+
+    <label>Medic:</label>
+    <input type="text" name="medic" th:value="${medic}">
+
+    <label>Data start:</label>
+    <input type="date" name="dataStart" th:value="${dataStart}">
+
+    <label>Data final:</label>
+    <input type="date" name="dataEnd" th:value="${dataEnd}">
+
+    <button type="submit">Filtreaza</button>
+    <a href="/admin">Reset</a>
+</form>
+
+<h2>Programari</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Pacient</th>
+        <th>Medic</th>
+        <th>Specializare</th>
+        <th>Data</th>
+        <th>Ora</th>
+        <th>Motiv</th>
+        <th>Stare</th>
+        <th>Actiuni</th>
+    </tr>
+    <tr th:each="programare : ${programari}">
+        <td th:text="${programare.id}"></td>
+        <td th:text="${programare.pacient}"></td>
+        <td th:text="${programare.medic}"></td>
+        <td th:text="${programare.specializare}"></td>
+        <td th:text="${programare.data}"></td>
+        <td th:text="${programare.ora}"></td>
+        <td th:text="${programare.motiv}"></td>
+        <td th:text="${programare.stare}"></td>
+        <td>
+            <form method="post" th:action="@{/admin/programari/{id}/confirma(id=${programare.id})}">
+                <button type="submit">Confirma</button>
+            </form>
+
+            <form method="post" th:action="@{/admin/programari/{id}/efectuata(id=${programare.id})}">
+                <button type="submit">Efectuata</button>
+            </form>
+
+            <form method="post" th:action="@{/admin/programari/{id}/stare(id=${programare.id})}">
+                <select name="stare">
+                    <option value="solicitata" th:selected="${programare.stare == 'solicitata'}">solicitata</option>
+                    <option value="confirmata" th:selected="${programare.stare == 'confirmata'}">confirmata</option>
+                    <option value="efectuata" th:selected="${programare.stare == 'efectuata'}">efectuata</option>
+                    <option value="anulata" th:selected="${programare.stare == 'anulata'}">anulata</option>
+                </select>
+                <button type="submit">Actualizeaza</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

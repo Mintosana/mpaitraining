@@ -1,0 +1,5 @@
+Ion Popescu,ion@gmail.com,Laptop Dell,Laptop pentru laborator,true,2026-06-20,2026-06-25,Proiect Java,ceruta
+Maria Stan,maria@gmail.com,Minge baschet,Echipament sala sport,true,2026-06-21,2026-06-22,Antrenament,aprobata
+Alex Radu,alex@gmail.com,Trusa scule,Unelte reparatii,false,2026-06-18,2026-06-19,Reparatie banc,preluata
+Ioana Pavel,ioana@gmail.com,Camera foto,Echipament multimedia,true,2026-06-15,2026-06-16,Eveniment,returnata
+Vlad Georgescu,vlad@gmail.com,Proiector,Prezentari si cursuri,false,2026-06-24,2026-06-26,Prezentare proiect,respinsa
